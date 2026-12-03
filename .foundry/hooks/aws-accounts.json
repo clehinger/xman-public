@@ -1,0 +1,95 @@
+{
+  "aws_cli": "/opt/homebrew/bin/aws",
+  "repositories": {
+    "/Users/christianlehinger/Development/ConnectedMindWorkspace": {
+      "account": "600333647428",
+      "profile": "connectedmind",
+      "deploy": true
+    },
+    "/Users/christianlehinger/Development/FounderScreen": {
+      "account": "886682668458",
+      "profile": "founderscreen",
+      "deploy": true
+    },
+    "/Users/christianlehinger/Development/Synphant-Substrate": {
+      "account": "486553676298",
+      "profile": "darice",
+      "deploy": true
+    },
+    "/Users/christianlehinger/Development/Darice-App": {
+      "account": "486553676298",
+      "profile": "darice",
+      "deploy": true
+    },
+    "/Users/christianlehinger/Development/Yoga": {
+      "account": "486553676298",
+      "profile": "darice",
+      "deploy": true
+    },
+    "/Users/christianlehinger/Development/Websites": {
+      "account": "486553676298",
+      "profile": "darice",
+      "deploy": true
+    },
+    "/Users/christianlehinger/Development/Accounting": {
+      "account": "486553676298",
+      "profile": "darice",
+      "deploy": true
+    },
+    "/Users/christianlehinger/Development/Orchestration": {
+      "account": "486553676298",
+      "profile": "darice",
+      "deploy": true
+    },
+    "/Users/christianlehinger/Development/OrchestrationBroker": {
+      "account": "486553676298",
+      "profile": "darice",
+      "deploy": true
+    },
+    "/Users/christianlehinger/Development/OperatorConsole": {
+      "account": "486553676298",
+      "profile": "darice",
+      "deploy": true
+    },
+    "/Users/christianlehinger/Development/ConnectedCode": {
+      "account": "486553676298",
+      "profile": "darice",
+      "deploy": true
+    },
+    "/Users/christianlehinger/Development/Synphant": {
+      "deploy": false
+    },
+    "/Users/christianlehinger/Development/Synphant-Brain": {
+      "deploy": false
+    },
+    "/Users/christianlehinger/Development/Synphant-Brain-V3": {
+      "deploy": false
+    },
+    "/Users/christianlehinger/Development/ConnectedMindPlatform": {
+      "account": "600333647428",
+      "profile": "connectedmind",
+      "deploy": true
+    },
+    "/Users/christianlehinger/Development/Shared-Tools": {
+      "account": "486553676298",
+      "profile": "darice",
+      "deploy": true
+    },
+    "/Users/christianlehinger/Development/Foundry": {
+      "account": "486553676298",
+      "profile": "darice",
+      "deploy": true,
+      "additional": [
+        {
+          "account": "600333647428",
+          "profile": "connectedmind"
+        }
+      ]
+    }
+  },
+  "blocked_profiles": [
+    "default",
+    "tasklumina"
+  ],
+  "guarded_aws": "/Users/christianlehinger/.local/bin/aws"
+}

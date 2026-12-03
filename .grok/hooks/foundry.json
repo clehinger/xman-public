@@ -1,0 +1,50 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "sh -c 'exec \"$(git rev-parse --show-toplevel)/.foundry/hooks/deploy-guard\"'",
+            "failClosed": true,
+            "timeout": 5,
+            "type": "command"
+          }
+        ],
+        "matcher": "Bash"
+      },
+      {
+        "hooks": [
+          {
+            "command": "sh -c 'exec \"$(git rev-parse --show-toplevel)/.foundry/hooks/session-start\"'",
+            "failClosed": true,
+            "timeout": 5,
+            "type": "command"
+          }
+        ],
+        "matcher": ".*"
+      },
+      {
+        "hooks": [
+          {
+            "command": "sh -c 'exec \"$(git rev-parse --show-toplevel)/.foundry/hooks/aws-account-guard.py\"'",
+            "failClosed": true,
+            "timeout": 35,
+            "type": "command"
+          }
+        ],
+        "matcher": "Bash"
+      },
+      {
+        "hooks": [
+          {
+            "command": "sh -c 'exec \"$(git rev-parse --show-toplevel)/.foundry/hooks/no-stray-write-guard.sh\"'",
+            "failClosed": true,
+            "timeout": 5,
+            "type": "command"
+          }
+        ],
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|apply_patch"
+      }
+    ]
+  }
+}

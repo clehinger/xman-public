@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Foundry's session start hook (decision 0056 items 8 to 11).
+
+Published to `.foundry/hooks/session-start` of every repository and wired on two events:
+
+SessionStart: bring `.foundry/hooks/` up to date from `origin/main`, check every file
+against `manifest.json`, and print the rules and the skill list of this repository from
+Foundry (`foundry-sessions steer`, at most a fixed size).
+
+PreToolUse: check the files against the manifest again. A file that does not match
+blocks the tool call, in this repository only, with one line on how to fix it.
+
+It never touches another file or the branch. If the fetch fails it keeps the last good
+copy and says so in one line.
+"""
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+FOLDER = ".foundry/hooks"
+FIX = "git checkout origin/main -- .foundry/hooks"
+
+
+def git(root, *args, timeout=20):
+    return subprocess.run(
+        ["git", "-C", root, *args],
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+    )
+
+
+def root_of(cwd):
+    try:
+        out = git(cwd or ".", "rev-parse", "--show-toplevel")
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return out.stdout.strip() if out.returncode == 0 else None
+
+
+def mismatch(root):
+    """The first file that differs from the manifest, or None."""
+    folder = os.path.join(root, FOLDER)
+    try:
+        with open(os.path.join(folder, "manifest.json"), encoding="utf-8") as f:
+            rows = json.load(f)["files"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return "manifest.json"
+    for row in rows:
+        try:
+            with open(os.path.join(folder, row["file"]), "rb") as f:
+                if hashlib.sha256(f.read()).hexdigest() != row["sha256"]:
+                    return row["file"]
+        except (OSError, KeyError, TypeError):
+            return str(row.get("file", "manifest.json")) if isinstance(row, dict) else "manifest.json"
+    return None
+
+
+def update(root):
+    """Brings the hooks folder up to date from origin/main. Returns an alert line or None."""
+    try:
+        fetched = git(root, "fetch", "--quiet", "origin", "main", timeout=15)
+    except (OSError, subprocess.TimeoutExpired):
+        fetched = None
+    if fetched is None or fetched.returncode != 0:
+        return "Foundry hooks: could not reach GitHub; using the last good copy. The next session start tries again."
+    if git(root, "cat-file", "-e", "origin/main:" + FOLDER).returncode != 0:
+        return None
+    if git(root, "diff", "--quiet", "origin/main", "--", FOLDER).returncode == 0:
+        return None
+    done = git(root, "restore", "--source=origin/main", "--worktree", "--", FOLDER)
+    if done.returncode != 0:
+        return "Foundry hooks: could not update " + FOLDER + ". Run: " + FIX
+    return None
+
+
+def rules(root):
+    """The rules and skills of this repository, already within the fixed size."""
+    tool = shutil.which("foundry-sessions") or os.path.expanduser("~/.foundry/bin/foundry-sessions")
+    if not os.path.exists(tool):
+        return "Foundry rules: not loaded here (no foundry-sessions on this machine). Ask Foundry `steer` if you can reach it."
+    try:
+        out = subprocess.run([tool, "steer", root], capture_output=True, text=True, timeout=20)
+    except (OSError, subprocess.TimeoutExpired):
+        return "Foundry rules: Foundry did not answer in time. Ask Foundry `steer` before you rely on a rule."
+    if out.returncode != 0:
+        return "Foundry rules: could not be read (" + out.stderr.strip()[:200] + "). Ask Foundry `steer`."
+    return out.stdout
+
+
+def main():
+    try:
+        event = json.load(sys.stdin)
+    except ValueError:
+        event = {}
+    if not isinstance(event, dict):
+        event = {}
+    root = root_of(event.get("cwd") or os.getcwd())
+    if root is None:
+        return 0
+    tool = event.get("tool_name") or event.get("toolName")
+    if tool:
+        bad = mismatch(root)
+        if bad is None:
+            return 0
+        command = (event.get("tool_input") or event.get("toolInput") or {}).get("command", "")
+        if isinstance(command, str) and command.strip() in (FIX, "git fetch origin main"):
+            return 0
+        sys.stderr.write(
+            "Foundry hooks in this repository do not match their manifest (" + bad + "). "
+            "Nothing else is affected. Fix: " + FIX + "\n"
+        )
+        return 2
+    lines = []
+    alert = update(root)
+    if alert:
+        lines.append(alert)
+    bad = mismatch(root)
+    if bad:
+        lines.append(
+            "Foundry hooks in this repository do not match their manifest (" + bad + "). "
+            "Tool calls here are blocked until it is fixed: " + FIX
+        )
+    lines.append(rules(root).rstrip())
+    print("\n".join(lines))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

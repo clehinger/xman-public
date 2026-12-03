@@ -1,0 +1,80 @@
+{
+  "files": [
+    {
+      "file": "aws-account-guard.md",
+      "reference": "common/hook:shared-aws-account-guard-md",
+      "sha256": "1323d7521bc76932f52b825c050d4e58369534c3b48de653d4055c53c8a66c86",
+      "version": "ezQSXn6.KKc.YVMBQ197C9wtQMgSNfj4",
+      "wires": []
+    },
+    {
+      "file": "aws-account-guard.py",
+      "reference": "common/hook:shared-aws-account-guard-py",
+      "sha256": "f9be21f2c5f56a177b74022f1671c12acdbe35bf1dec0ced41fe0293d9941182",
+      "version": "7vTTIj.PwVZutU2deF1nGEgD2Mf7CxAJ",
+      "wires": [
+        {
+          "event": "PreToolUse",
+          "guard": true,
+          "matcher": "Bash",
+          "timeout": 35
+        }
+      ]
+    },
+    {
+      "file": "aws-accounts.json",
+      "reference": "common/hook:shared-aws-accounts-json",
+      "sha256": "9af775125777cc0e2bd0c862e52fc4713453146f4df060bfc5d6fc23c01dc9f3",
+      "version": "QDYuN80mkrt5Fo_a6ReYpHtpk6RZHP_I",
+      "wires": []
+    },
+    {
+      "file": "deploy-guard",
+      "reference": "common/hook:foundry-deploy-guard",
+      "sha256": "ee180057f328926caa62b1a1eeffb3d3700bdf3441f05e1931f6c3fbdd47309d",
+      "version": "e_kkbeohCPB5e7Au4WULsTsdeZbN9GtM",
+      "wires": [
+        {
+          "event": "PreToolUse",
+          "guard": true,
+          "matcher": "Bash",
+          "timeout": 5
+        }
+      ]
+    },
+    {
+      "file": "no-stray-write-guard.sh",
+      "reference": "common/hook:shared-no-stray-write-guard-sh",
+      "sha256": "e4d5efaf5adba072a6499a4e8760bcbd8c85fe4d95b86e06615887a044f91ca9",
+      "version": "ZWJ0lSxP4lhTjlDOXf_RUWhMVUYiG5EA",
+      "wires": [
+        {
+          "event": "PreToolUse",
+          "guard": true,
+          "matcher": "Write|Edit|MultiEdit|NotebookEdit|apply_patch",
+          "timeout": 5
+        }
+      ]
+    },
+    {
+      "file": "session-start",
+      "reference": "common/hook:foundry-session-start",
+      "sha256": "e38d9a1c77497a2053c587f772918f02807a899a8114fcd97748a118dc57793a",
+      "version": "wofXUDVJzkHGD_EKRK.nLT98mac5KEAI",
+      "wires": [
+        {
+          "event": "SessionStart",
+          "guard": false,
+          "timeout": 45
+        },
+        {
+          "event": "PreToolUse",
+          "guard": true,
+          "matcher": ".*",
+          "timeout": 5
+        }
+      ]
+    }
+  ],
+  "version": 1
+}
