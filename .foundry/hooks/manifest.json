@@ -1,34 +1,6 @@
 {
   "files": [
     {
-      "file": "aws-account-guard.md",
-      "reference": "common/hook:shared-aws-account-guard-md",
-      "sha256": "1323d7521bc76932f52b825c050d4e58369534c3b48de653d4055c53c8a66c86",
-      "version": "ezQSXn6.KKc.YVMBQ197C9wtQMgSNfj4",
-      "wires": []
-    },
-    {
-      "file": "aws-account-guard.py",
-      "reference": "common/hook:shared-aws-account-guard-py",
-      "sha256": "f9be21f2c5f56a177b74022f1671c12acdbe35bf1dec0ced41fe0293d9941182",
-      "version": "7vTTIj.PwVZutU2deF1nGEgD2Mf7CxAJ",
-      "wires": [
-        {
-          "event": "PreToolUse",
-          "guard": true,
-          "matcher": "Bash",
-          "timeout": 35
-        }
-      ]
-    },
-    {
-      "file": "aws-accounts.json",
-      "reference": "common/hook:shared-aws-accounts-json",
-      "sha256": "9af775125777cc0e2bd0c862e52fc4713453146f4df060bfc5d6fc23c01dc9f3",
-      "version": "QDYuN80mkrt5Fo_a6ReYpHtpk6RZHP_I",
-      "wires": []
-    },
-    {
       "file": "deploy-guard",
       "reference": "common/hook:foundry-deploy-guard",
       "sha256": "ee180057f328926caa62b1a1eeffb3d3700bdf3441f05e1931f6c3fbdd47309d",

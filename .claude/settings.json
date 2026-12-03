@@ -7,11 +7,6 @@
             "command": "sh -c 'exec \"$(git rev-parse --show-toplevel)/.foundry/hooks/deploy-guard\"'",
             "timeout": 5,
             "type": "command"
-          },
-          {
-            "command": "sh -c 'exec \"$(git rev-parse --show-toplevel)/.foundry/hooks/aws-account-guard.py\"'",
-            "timeout": 35,
-            "type": "command"
           }
         ],
         "matcher": "Bash"

@@ -26,17 +26,6 @@
       {
         "hooks": [
           {
-            "command": "sh -c 'exec \"$(git rev-parse --show-toplevel)/.foundry/hooks/aws-account-guard.py\"'",
-            "failClosed": true,
-            "timeout": 35,
-            "type": "command"
-          }
-        ],
-        "matcher": "Bash"
-      },
-      {
-        "hooks": [
-          {
             "command": "sh -c 'exec \"$(git rev-parse --show-toplevel)/.foundry/hooks/no-stray-write-guard.sh\"'",
             "failClosed": true,
             "timeout": 5,
